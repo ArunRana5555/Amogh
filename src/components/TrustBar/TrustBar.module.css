@@ -1,0 +1,34 @@
+.bar {
+  background: var(--charcoal);
+  padding: 24px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  color: var(--gold);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.text {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .bar  { gap: 12px 24px; }
+  .text { font-size: 10px; letter-spacing: 2px; }
+}

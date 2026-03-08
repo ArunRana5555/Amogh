@@ -1,0 +1,93 @@
+.page { padding-top: 72px; min-height: 100vh; }
+
+.banner {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bannerOverlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--font-body);
+  margin-bottom: 10px;
+}
+
+.bannerTitle {
+  font-family: var(--font-display);
+  color: white;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 6px;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+
+.container { padding: 48px max(20px, calc((100vw - 1300px) / 2)); }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--blush);
+}
+
+.count { color: var(--muted); font-size: 13px; font-family: var(--font-body); }
+
+.sort {
+  border: 1px solid var(--blush);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  outline: none;
+  cursor: pointer;
+  background: white;
+  color: var(--charcoal);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card { cursor: pointer; }
+
+.cardImg {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: box-shadow 0.3s ease;
+}
+.card:hover .cardImg { box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+
+.badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--charcoal);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  z-index: 2;
+}
+
+.cardInfo { padding: 0 4px; }
+.catLabel { font-size: 9px; letter-spacing: 3px; color: var(--gold); font-family: var(--font-body); margin-bottom: 6px; }
+.name { font-family: var(--font-display); color: var(--charcoal); font-size: 1rem; margin: 0 0 8px; line-height: 1.4; }
+.price { font-size: 15px; font-weight: 600; font-family: var(--font-body); color: var(--charcoal); }

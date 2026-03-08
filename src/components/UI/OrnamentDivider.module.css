@@ -1,0 +1,11 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+}

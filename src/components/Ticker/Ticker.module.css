@@ -1,0 +1,34 @@
+.ticker {
+  background: var(--charcoal);
+  color: var(--gold);
+  padding: 15px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1001;
+}
+
+.track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+  width: max-content;
+}
+
+.item {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  flex-shrink: 0;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.33%); }
+}
+
+/* Pause on hover for accessibility */
+.ticker:hover .track {
+  animation-play-state: paused;
+}

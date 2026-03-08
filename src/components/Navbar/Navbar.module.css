@@ -1,0 +1,367 @@
+/* ── Navbar shell ── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+  color: white;
+}
+
+.navbar.scrolled {
+  background: rgba(253, 250, 245, 0.97);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(196, 169, 106, 0.2);
+  color: var(--charcoal);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 55px;
+  padding: 0 max(16px, calc((100vw - 1400px) / 2));
+  gap: 16px;
+}
+
+/* ── Logo ── */
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  letter-spacing: 8px;
+  font-weight: 400;
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+.logo:hover { opacity: 0.7; }
+
+/* ── Desktop Nav ── */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  padding: 10px 0;
+  white-space: nowrap;
+  transition: color 0.2s;
+  font-family: var(--font-body);
+}
+.navLink:hover { color: var(--gold); }
+
+/* ── Icon buttons ── */
+.iconBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: opacity 0.2s;
+  position: relative;
+}
+.iconBtn:hover { opacity: 0.7; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Cart badge ── */
+.cartBadge {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: var(--gold);
+  color: white;
+  border-radius: 50%;
+  width: 16px; height: 16px;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ── Hamburger (mobile only) ── */
+.hamburger {
+  display: none;
+}
+
+/* ── Mega Dropdown ── */
+.megaDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+  border-top: 2px solid var(--gold);
+  min-width: 220px;
+  z-index: 200;
+  animation: dropIn 0.2s ease;
+  color: var(--charcoal);
+}
+
+.megaRight {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.megaInner {
+  display: flex;
+  gap: 0;
+  padding: 8px 0;
+}
+
+.megaCol {
+  padding: 8px 0;
+  min-width: 180px;
+}
+
+.megaHeading {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--gold);
+  padding: 8px 24px 12px;
+  font-family: var(--font-body);
+}
+
+.megaLink {
+  display: block;
+  padding: 9px 24px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font-body);
+}
+.megaLink:hover {
+  background: var(--cream);
+  color: var(--gold);
+}
+
+/* ── Search bar ── */
+.searchBar {
+  border-top: 1px solid rgba(196, 169, 106, 0.2);
+  padding: 14px max(16px, calc((100vw - 1400px) / 2));
+  animation: dropIn 0.2s ease;
+}
+
+.searchInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  border: 1px solid var(--gold);
+  padding: 10px 16px;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: transparent;
+  color: var(--charcoal);
+}
+.searchInput::placeholder { color: var(--muted); }
+
+/* ── Mobile Drawer ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+  animation: fadeIn 0.25s ease;
+}
+
+.drawer {
+  position: fixed;
+  top: 0; left: 0;
+  width: min(85vw, 360px);
+  height: 100%;
+  background: var(--warm-white);
+  z-index: 1600;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: slideInLeft 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--blush);
+  flex-shrink: 0;
+}
+
+.drawerLogo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 6px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+/* Mobile search */
+.drawerSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 24px;
+  border: 1px solid var(--blush);
+  padding: 10px 14px;
+  background: white;
+}
+.drawerSearchIcon { color: var(--muted); flex-shrink: 0; }
+.drawerSearchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: transparent;
+}
+.drawerSearchInput::placeholder { color: var(--muted); }
+
+/* Mobile category pills */
+.mobilePills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 24px 16px;
+}
+
+.pill {
+  border: 1px solid var(--gold);
+  color: var(--charcoal);
+  background: transparent;
+  padding: 7px 16px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s;
+}
+.pill:hover, .pill:focus {
+  background: var(--gold);
+  color: white;
+}
+
+.drawerNav {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.drawerItem {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 24px;
+  border: none;
+  border-bottom: 1px solid var(--blush);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  text-align: left;
+  transition: background 0.2s;
+}
+.drawerItem:hover { background: var(--cream); }
+
+.drawerSubMenu {
+  background: var(--cream);
+  border-bottom: 1px solid var(--blush);
+  animation: dropIn 0.2s ease;
+}
+
+.drawerSubLink {
+  display: block;
+  padding: 11px 36px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: color 0.2s;
+}
+.drawerSubLink:hover { color: var(--charcoal); }
+
+.drawerFooter {
+  padding: 20px 24px;
+  border-top: 1px solid var(--blush);
+  flex-shrink: 0;
+}
+
+.followLabel {
+  font-size: 9px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.drawerSocials {
+  display: flex;
+  gap: 16px;
+}
+
+.drawerSocial {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.drawerSocial:hover { color: var(--charcoal); }
+
+/* ── Animations ── */
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .desktopNav { display: none; }
+  .hamburger  { display: flex; }
+}

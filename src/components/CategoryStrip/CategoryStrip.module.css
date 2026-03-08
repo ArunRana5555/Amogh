@@ -1,0 +1,173 @@
+.section {
+  padding: 64px 0;
+  background: var(--warm-white);
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding: 0 20px;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--font-body);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--charcoal);
+  font-weight: 400;
+  margin: 0 0 4px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.titleVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Mobile pill buttons (hidden on desktop) ── */
+.pills {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 24px;
+  justify-content: center;
+}
+
+.pill {
+  border: 1px solid var(--cat-color, var(--gold));
+  color: var(--charcoal);
+  background: transparent;
+  padding: 7px 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.25s, color 0.25s;
+  border-radius: 2px;
+}
+
+.pillActive,
+.pill:hover {
+  background: var(--cat-color, var(--gold));
+  color: white;
+}
+
+/* ── Scroll strip ── */
+.strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 0 max(20px, calc((100vw - 1300px) / 2));
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.strip::-webkit-scrollbar { display: none; }
+
+/* ── Tile ── */
+.tile {
+  flex: 0 0 auto;
+  width: clamp(140px, 18vw, 220px);
+  aspect-ratio: 2 / 3;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-decoration: none;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.3s ease;
+}
+
+.tileVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tile:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark overlay */
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  transition: background 0.4s ease;
+  z-index: 1;
+}
+
+.tileOverlayHover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* Content at bottom */
+.tileContent {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 12px;
+}
+
+/* Animated line above name */
+.tileLine {
+  width: 0;
+  height: 1px;
+  background: white;
+  margin-bottom: 8px;
+  transition: width 0.4s ease;
+}
+
+.tileLineVisible { width: 36px; }
+
+.tileName {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+.tileShop {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tileShopVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .pills { display: flex; }
+  .tile  { width: clamp(130px, 40vw, 180px); }
+}

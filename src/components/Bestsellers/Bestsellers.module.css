@@ -1,0 +1,184 @@
+.section {
+  padding: 80px 0;
+  background: var(--cream);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--font-body);
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--charcoal);
+  font-weight: 400;
+  margin: 0 0 6px;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* ── Card ── */
+.card {
+  background: white;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition:
+    box-shadow 0.4s ease,
+    transform 0.4s ease,
+    opacity 0.6s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  transform: translateY(-8px) !important;
+}
+
+/* Image area */
+.imageWrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+/* Quick-view overlay */
+.quickViewOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.quickViewVisible { opacity: 1; }
+
+.quickViewBtn {
+  background: white;
+  color: var(--charcoal);
+  border: none;
+  padding: 12px 24px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.quickViewBtn:hover { background: var(--gold); color: white; }
+
+/* Badge */
+.badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--charcoal);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  z-index: 3;
+}
+
+/* Wishlist */
+.wishlistBtn {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: white;
+  border: none;
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: var(--charcoal);
+}
+
+.wishlistVisible { opacity: 1; }
+
+/* Info */
+.info {
+  padding: 16px 20px 20px;
+}
+
+.category {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--font-body);
+  margin-bottom: 6px;
+}
+
+.name {
+  font-family: var(--font-display);
+  color: var(--charcoal);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.price {
+  color: var(--charcoal);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  margin-bottom: 14px;
+}
+
+.addBtn {
+  width: 100%;
+  background: var(--charcoal);
+  color: white;
+  border: none;
+  padding: 11px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.addBtn:hover { background: var(--gold); }
+
+/* CTA row */
+.cta {
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .section { padding: 48px 0; }
+}
